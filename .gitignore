@@ -1,0 +1,17 @@
+# Data: rebuild with src/download.py and src/dataset.py
+data/
+dataset/
+
+# Trained models: rebuild with src/train.py
+models/
+
+# Local Claude Code files
+claude.md
+.claude/
+
+# Python
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+
+MLBnewrule2023.txt
