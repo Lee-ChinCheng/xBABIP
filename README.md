@@ -15,6 +15,31 @@ This statistic is commonly used to evaluate a baseball hitter's "luck"
 For a detailed definition and explanation, visit FanGraphs: https://library.fangraphs.com/pitching/babip/
 
 ---
+## Why xBABIP, when xBA and xwOBA exist?
+
+They answer different questions. xBA and xwOBA rate a batter's overall hitting. xBABIP asks one thing: how much of this batter's BABIP is luck?
+
+| | xBA | xwOBA | xBABIP (this project) |
+|---|---|---|---|
+| Question | What should the batting average be? | What should the overall offensive value be? | What share of balls in play should be hits? |
+| Strikeouts | Counted | Counted | Not counted |
+| Walks | Not counted | Counted | Not counted |
+| Home runs | Counted | Counted, with a high weight | Not counted |
+| Spray angle | Not used | Not used | **Used** |
+
+**What it adds**
+
+- **It compares directly with BABIP.** A low batting average can come from strikeouts, a lack of home runs or bad luck on balls in play. xBA mixes the three; xBABIP isolates the last one.
+- **It explains same-season BABIP better.** On 2026, R² was 0.62, against 0.48 for rescaled xBA. Nearly all of the advantage comes from spray angle: in a 2025 check without it, log loss was 0.394, close to 0.401 for rescaled xBA.
+- **It says when a gap is meaningful.** A z-score shows whether the gap between BABIP and xBABIP is beyond normal variation, and small samples are pulled toward the league average, which suits rookies.
+
+**What it does not do**
+
+- **It does not replace xwOBA,** which is the better measure of how good a hitter is. Fly-ball hitters have the lowest xBABIP here, yet some of them, such as Cal Raleigh, are strong hitters because of their home runs.
+- **It has not been shown to predict the future better than xBA.** The 60-day test below compares it only with the league average and with actual BABIP, and the gain was small. Spray angle helps explain hits that already happened; how much of that is a lasting skill has not been tested.
+- **The idea is not new.** FanGraphs has published [xBABIP models](https://fantasy.fangraphs.com/introducing-the-newest-hitter-xbabip/) before. This one works ball by ball, uses only seasons since the 2023 shift restrictions, can be reproduced from public data, and is tested separately on rookies.
+
+---
 ## Results
 
 The model estimates how often each ball in play becomes a hit from six inputs: exit velocity, launch angle, spray angle, sprint speed, batter side and whether it was a bunt. A batter's xBABIP is the average over his balls in play. It never sees who the batter is, so it works the same way for rookies.
